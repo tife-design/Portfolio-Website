@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tife's Website · Coming soon</title>
+<meta name="description" content="Boluwatife Babatunde, visual designer. New portfolio coming soon.">
+<meta property="og:title" content="Tife's Website · Coming soon">
+<meta property="og:description" content="Boluwatife Babatunde, visual designer. New portfolio coming soon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Courier New,monospace' font-size='18' fill='%23fff' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#000; --fg:#f2f2f2; --dim:#7a7a7a; --pad:clamp(20px,4vw,64px); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; }
+  body {
+    background:var(--bg); color:var(--fg);
+    font-family:"Courier Prime","Courier New",Courier,monospace;
+    letter-spacing:.12em; text-transform:uppercase;
+    display:grid; grid-template-rows:auto 1fr auto; min-height:100svh;
+    padding:var(--pad); -webkit-font-smoothing:antialiased;
+  }
+  header, footer { display:flex; justify-content:space-between; gap:24px; font-size:12px; color:#666; }
+  main { display:flex; align-items:center; gap:clamp(16px,3vw,40px); }
+  .line {
+    flex:1; height:1px; position:relative; overflow:hidden;
+    background-image:linear-gradient(to right,var(--dim) 55%,transparent 0);
+    background-size:10px 1px; background-repeat:repeat-x;
+    transform-origin:left; animation:draw 2.4s cubic-bezier(.65,0,.35,1) forwards;
+  }
+  .line::after {
+    content:""; position:absolute; inset:0; width:18%;
+    background:linear-gradient(to right,transparent,var(--fg),transparent);
+    animation:scan 3.2s 2.4s ease-in-out infinite;
+    transform:translateX(-100%);
+  }
+  .title { white-space:nowrap; text-align:right; }
+  h1 { font-weight:400; font-size:clamp(20px,2.2vw,30px); letter-spacing:.18em; }
+  h1 .cursor { display:inline-block; width:.6em; margin-left:.1em; animation:blink 1s steps(1) infinite; }
+  .note { margin-top:12px; font-size:12px; color:var(--dim); line-height:1.8; }
+  .fade { opacity:0; animation:fade .8s ease forwards; }
+  .d1 { animation-delay:1.6s; } .d2 { animation-delay:2.2s; } .d3 { animation-delay:2.8s; }
+  @keyframes draw { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  @keyframes scan { to { transform:translateX(560%); } }
+  @keyframes blink { 50% { opacity:0; } }
+  @keyframes fade { to { opacity:1; } }
+  @media (max-width:640px) {
+    main { flex-direction:column; align-items:flex-start; justify-content:center; }
+    .line { flex:none; width:100%; order:2; }
+    .title { text-align:left; }
+    header, footer { flex-direction:column; gap:6px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation:none !important; opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="fade d3">
+    <span>Boluwatife Babatunde</span>
+    <span>Visual designer</span>
+  </header>
+
+  <main>
+    <div class="line" aria-hidden="true"></div>
+    <div class="title">
+      <h1 class="fade d1">Tife&rsquo;s Website<span class="cursor">_</span></h1>
+    </div>
+  </main>
+
+  <footer class="fade d3">
+    <span>&copy; <span id="y">2026</span></span>
+    <span>Coming soon</span>
+  </footer>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
