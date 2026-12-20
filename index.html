@@ -3,77 +3,298 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tife's Website · Coming soon</title>
-<meta name="description" content="Boluwatife Babatunde, visual designer. New portfolio coming soon.">
-<meta property="og:title" content="Tife's Website · Coming soon">
-<meta property="og:description" content="Boluwatife Babatunde, visual designer. New portfolio coming soon.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Courier New,monospace' font-size='18' fill='%23fff' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<title>Boluwatife Babatunde · Coming soon</title>
+<meta name="description" content="Boluwatife Babatunde, brand designer in Lagos. New portfolio coming soon.">
+<meta property="og:title" content="Boluwatife Babatunde · Coming soon">
+<meta property="og:description" content="Brand designer in Lagos. New portfolio coming soon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300,100,0&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#000; --fg:#f2f2f2; --dim:#7a7a7a; --pad:clamp(20px,4vw,64px); }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html,body { height:100%; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
   body {
-    background:var(--bg); color:var(--fg);
-    font-family:"Courier Prime","Courier New",Courier,monospace;
-    letter-spacing:.12em; text-transform:uppercase;
-    display:grid; grid-template-rows:auto 1fr auto; min-height:100svh;
-    padding:var(--pad); -webkit-font-smoothing:antialiased;
+    min-height: 100svh; color: #fff; overflow: hidden;
+    font-family: "Space Grotesk", system-ui, sans-serif; text-transform: uppercase;
+    background: #8fa0d6 url("assets/bg.jpg") center / cover no-repeat;
+    display: grid; grid-template-rows: auto 1fr auto; justify-items: center;
+    padding: clamp(28px, 7.4vh, 80px) clamp(20px, 3.9vw, 75px) clamp(28px, 7vh, 75px);
+    -webkit-font-smoothing: antialiased;
   }
-  header, footer { display:flex; justify-content:space-between; gap:24px; font-size:12px; color:#666; }
-  main { display:flex; align-items:center; gap:clamp(16px,3vw,40px); }
-  .line {
-    flex:1; height:1px; position:relative; overflow:hidden;
-    background-image:linear-gradient(to right,var(--dim) 55%,transparent 0);
-    background-size:10px 1px; background-repeat:repeat-x;
-    transform-origin:left; animation:draw 2.4s cubic-bezier(.65,0,.35,1) forwards;
+  button, a { color: inherit; font: inherit; background: none; border: 0; cursor: pointer; text-decoration: none; }
+  button:focus-visible, a:focus-visible { outline: 1px solid #fff; outline-offset: 6px; border-radius: 4px; }
+  .now { font-size: clamp(12px, 1.2vw, 18px); text-align: center; line-height: 1.4; text-shadow: 0 1px 12px rgba(40,50,110,.25); }
+  .now b { font-weight: 500; }
+  .stage { position: relative; width: 100%; }
+  .sizer { --d: min(64vh, 36vw); position: absolute; width: var(--d); height: var(--d); left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+  .veil { position: fixed; inset: 0; background: #fff; z-index: 1; pointer-events: none; }
+  .shadow { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+  .shadow.done { filter: drop-shadow(0 20px 50px rgba(30,60,150,.25)); }
+  .disc {
+    --d: 600px; --R: 0px; --h: 0px;
+    position: absolute; inset: -50vmax; /* oversized so corners never show while spinning */
+    background: linear-gradient(to bottom,
+      #084BBC calc(50% - var(--d) / 2), #0F64CF calc(50% - var(--d) * .35), #227EE5 calc(50% - var(--d) * .21),
+      #3597EE calc(50% - var(--d) * .06), #51AFF9 calc(50% + var(--d) * .08), #6EC3FC calc(50% + var(--d) * .23),
+      #87D0FB calc(50% + var(--d) * .37), #8DC3F1 calc(50% + var(--d) / 2));
+    clip-path: circle(var(--R) at 50% 50%);
+    -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--h), #000 calc(var(--h) + .5px));
+            mask: radial-gradient(circle at 50% 50%, transparent var(--h), #000 calc(var(--h) + .5px));
   }
-  .line::after {
-    content:""; position:absolute; inset:0; width:18%;
-    background:linear-gradient(to right,transparent,var(--fg),transparent);
-    animation:scan 3.2s 2.4s ease-in-out infinite;
-    transform:translateX(-100%);
+  .spin { will-change: transform; animation: spin 6s linear infinite; animation-play-state: paused; }
+  .spin.playing { animation-play-state: running; }
+  .disc > p { position: absolute; left: 50%; top: 50%; opacity: var(--o, 0); }
+  .title {
+    width: calc(var(--d) * .4); transform: translate(-50%, -50%);
+    font: 300 calc(var(--d) * .0813)/0.9 "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 72; text-align: center; letter-spacing: .01em;
   }
-  .title { white-space:nowrap; text-align:right; }
-  h1 { font-weight:400; font-size:clamp(20px,2.2vw,30px); letter-spacing:.18em; }
-  h1 .cursor { display:inline-block; width:.6em; margin-left:.1em; animation:blink 1s steps(1) infinite; }
-  .note { margin-top:12px; font-size:12px; color:var(--dim); line-height:1.8; }
-  .fade { opacity:0; animation:fade .8s ease forwards; }
-  .d1 { animation-delay:1.6s; } .d2 { animation-delay:2.2s; } .d3 { animation-delay:2.8s; }
-  @keyframes draw { from { transform:scaleX(0); } to { transform:scaleX(1); } }
-  @keyframes scan { to { transform:translateX(560%); } }
-  @keyframes blink { 50% { opacity:0; } }
-  @keyframes fade { to { opacity:1; } }
-  @media (max-width:640px) {
-    main { flex-direction:column; align-items:flex-start; justify-content:center; }
-    .line { flex:none; width:100%; order:2; }
-    .title { text-align:left; }
-    header, footer { flex-direction:column; gap:6px; }
+  .t1 { margin-top: calc(var(--d) * -.222); } .t2 { margin-top: calc(var(--d) * .244); }
+  .side { transform: translateY(-50%); font-size: max(9px, calc(var(--d) * .0175)); line-height: 1; display: grid; gap: max(5px, calc(var(--d) * .0116)); }
+  .left { margin-left: calc(var(--d) * -.419); }
+  .right { text-align: right; transform: translate(-100%, -50%); margin-left: calc(var(--d) * .419); }
+  .ui { position: relative; z-index: 3; transition: opacity .8s ease; }
+  .ui.hide { opacity: 0; }
+  .bar { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .bar .end { justify-self: end; }
+  .controls { display: flex; gap: 40px; }
+  .ic { width: 32px; height: 32px; display: grid; place-items: center; }
+  .ic svg { width: 32px; height: 32px; fill: currentColor; }
+  .info {
+    position: fixed; right: clamp(20px, 3.9vw, 75px); bottom: calc(clamp(28px, 7vh, 75px) + 52px);
+    width: min(320px, calc(100vw - 40px)); padding: 20px 22px; border-radius: 16px;
+    background: rgba(255,255,255,.16); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.35); font-size: 13px; line-height: 1.6; text-transform: none;
   }
-  @media (prefers-reduced-motion:reduce) {
-    *,*::before,*::after { animation:none !important; opacity:1 !important; transform:none !important; }
+  .info[hidden] { display: none; }
+  .info h2 { font: 300 26px/1 "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100, "WONK" 0; text-transform: uppercase; margin-bottom: 10px; }
+  .sp { position: fixed; left: clamp(20px, 3.9vw, 75px); bottom: calc(clamp(28px, 7vh, 75px) + 52px); width: min(300px, calc(100vw - 40px)); z-index: 3; border-radius: 12px; overflow: hidden; }
+  .sp iframe { display: block; border: 0; }
+  .live { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; font-size: .8em; opacity: .9; }
+  .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff5a7a; animation: pulse 1.6s ease-in-out infinite; }
+  .live[hidden] { display: none; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .ic:disabled { opacity: .4; cursor: default; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 700px) {
+    .sizer { --d: min(86vw, 58vh); }
+    .controls { gap: 28px; }
   }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
 </style>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </head>
 <body>
-  <header class="fade d3">
-    <span>Boluwatife Babatunde</span>
-    <span>Visual designer</span>
-  </header>
+  <p class="now ui hide" aria-live="polite"><b>Now playing:</b> <span id="track">Loading</span><span class="live" id="live" hidden>Live with Tife</span></p>
 
-  <main>
-    <div class="line" aria-hidden="true"></div>
-    <div class="title">
-      <h1 class="fade d1">Tife&rsquo;s Website<span class="cursor">_</span></h1>
-    </div>
+  <main class="stage">
+    <h1 class="sr">Boluwatife Babatunde, brand designer. New website coming soon.</h1>
+    <div class="sizer" id="sizer"></div>
   </main>
+  <div class="veil" id="veil"></div>
+  <div class="shadow" id="shadow" aria-hidden="true"><div class="disc spin" id="disc">
+      <p class="title t1">Coming soon</p>
+      <p class="side left"><span>Boluwatife</span><span>Babatunde</span></p>
+      <p class="side right"><span>Brand designer</span><span>Lagos, NG &bull; <span id="clock">--:--</span> WAT</span></p>
+      <p class="title t2">Coming soon</p>
+  </div></div>
 
-  <footer class="fade d3">
-    <span>&copy; <span id="y">2026</span></span>
-    <span>Coming soon</span>
-  </footer>
-  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+  <nav class="bar ui hide" aria-label="Player">
+    <button class="ic" id="mute" aria-label="Mute" aria-pressed="false">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><path id="mutepath" d="M154.64,26.61a6,6,0,0,0-6.32.65L77.94,82H32A14,14,0,0,0,18,96v64a14,14,0,0,0,14,14H77.94l70.38,54.74A6,6,0,0,0,158,224V32A6,6,0,0,0,154.64,26.61ZM30,160V96a2,2,0,0,1,2-2H74v68H32A2,2,0,0,1,30,160Zm116,51.73L86,165.07V90.93l60-46.66Zm50.53-108.85a38,38,0,0,1,0,50.24,6,6,0,1,1-9-7.94,26,26,0,0,0,0-34.37,6,6,0,0,1,9-7.93ZM246,128a77.86,77.86,0,0,1-19.86,52,6,6,0,1,1-8.94-8,66,66,0,0,0,0-88,6,6,0,1,1,8.94-8A77.86,77.86,0,0,1,246,128Z"/></svg>
+    </button>
+    <div class="controls">
+      <button class="ic" id="prev" aria-label="Previous track">
+        <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M222.81,59.72a14,14,0,0,0-14.22.46L126,112.79V71.84a13.83,13.83,0,0,0-7.19-12.12,14,14,0,0,0-14.22.46L16.41,116.35a13.79,13.79,0,0,0,0,23.3l88.18,56.17a14,14,0,0,0,14.22.46A13.83,13.83,0,0,0,126,184.16V143.21l82.59,52.61a14,14,0,0,0,14.22.46A13.83,13.83,0,0,0,230,184.16V71.84A13.83,13.83,0,0,0,222.81,59.72ZM114,184.16a1.73,1.73,0,0,1-1,1.59,1.9,1.9,0,0,1-2-.06L22.85,129.53a1.8,1.8,0,0,1,0-3.06L111,70.31a1.87,1.87,0,0,1,1-.32,2,2,0,0,1,1,.26,1.73,1.73,0,0,1,1,1.59Zm104,0a1.73,1.73,0,0,1-1,1.59,1.9,1.9,0,0,1-2-.06l-88.19-56.16a1.8,1.8,0,0,1,0-3.06L215,70.31a1.87,1.87,0,0,1,1-.32,2,2,0,0,1,1,.26,1.73,1.73,0,0,1,1,1.59Z"/></svg>
+      </button>
+      <button class="ic" id="play" aria-label="Play" aria-pressed="false">
+        <svg viewBox="0 0 256 256" aria-hidden="true"><path id="playpath" d=""/></svg>
+      </button>
+      <button class="ic" id="next" aria-label="Next track">
+        <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M247.59,116.35,159.41,60.18a14,14,0,0,0-14.22-.46A13.83,13.83,0,0,0,138,71.84v41L55.41,60.18a14,14,0,0,0-14.22-.46A13.83,13.83,0,0,0,34,71.84V184.16a13.83,13.83,0,0,0,7.19,12.12,14,14,0,0,0,14.22-.46L138,143.21v40.95a13.83,13.83,0,0,0,7.19,12.12,14,14,0,0,0,14.22-.46l88.18-56.17a13.79,13.79,0,0,0,0-23.3ZM137.15,129.53,49,185.69a1.9,1.9,0,0,1-2,.06,1.73,1.73,0,0,1-1-1.59V71.84a1.73,1.73,0,0,1,1-1.59,2,2,0,0,1,1-.26,1.87,1.87,0,0,1,1,.32l88.19,56.16a1.8,1.8,0,0,1,0,3.06Zm104,0L153,185.69a1.9,1.9,0,0,1-2,.06,1.73,1.73,0,0,1-1-1.59V71.84a1.73,1.73,0,0,1,1-1.59,2,2,0,0,1,1-.26,1.87,1.87,0,0,1,1,.32l88.19,56.16a1.8,1.8,0,0,1,0,3.06Z"/></svg>
+      </button>
+    </div>
+    <button class="ic end" id="infobtn" aria-label="About" aria-expanded="false" aria-controls="info">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M142,176a6,6,0,0,1-6,6,14,14,0,0,1-14-14V128a2,2,0,0,0-2-2,6,6,0,0,1,0-12,14,14,0,0,1,14,14v40a2,2,0,0,0,2,2A6,6,0,0,1,142,176ZM124,94a10,10,0,1,0-10-10A10,10,0,0,0,124,94Zm106,34A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128Z"/></svg>
+    </button>
+  </nav>
+
+  <div class="sp ui hide" id="sp"><div id="embed"></div></div>
+
+  <aside class="info" id="info" style="z-index:4" hidden>
+    <h2>Boluwatife Babatunde</h2>
+    <p>Brand designer and illustrator in Lagos. My new portfolio is on its way, landing January 2027. Until then, get to know me through the songs I love. Press play.</p>
+  </aside>
+
+<script>
+{
+  const PLAYLIST = '3Qae5vOUqtXDNMC9ag09bi';           // Tife's fallback playlist
+  const PLAY = 'M231.36,116.19,87.28,28.06a14,14,0,0,0-14.18-.27A13.69,13.69,0,0,0,66,39.87V216.13a13.69,13.69,0,0,0,7.1,12.08,14,14,0,0,0,14.18-.27l144.08-88.13a13.82,13.82,0,0,0,0-23.62Zm-6.26,13.38L81,217.7a2,2,0,0,1-2.06,0,1.78,1.78,0,0,1-1-1.61V39.87a1.78,1.78,0,0,1,1-1.61A2.06,2.06,0,0,1,80,38a2,2,0,0,1,1,.31L225.1,126.43a1.82,1.82,0,0,1,0,3.14Z';
+  const PAUSE = 'M200,34H160a14,14,0,0,0-14,14V208a14,14,0,0,0,14,14h40a14,14,0,0,0,14-14V48A14,14,0,0,0,200,34Zm2,174a2,2,0,0,1-2,2H160a2,2,0,0,1-2-2V48a2,2,0,0,1,2-2h40a2,2,0,0,1,2,2ZM96,34H56A14,14,0,0,0,42,48V208a14,14,0,0,0,14,14H96a14,14,0,0,0,14-14V48A14,14,0,0,0,96,34Zm2,174a2,2,0,0,1-2,2H56a2,2,0,0,1-2-2V48a2,2,0,0,1,2-2H96a2,2,0,0,1,2,2Z';
+  const SPK = 'M154.64,26.61a6,6,0,0,0-6.32.65L77.94,82H32A14,14,0,0,0,18,96v64a14,14,0,0,0,14,14H77.94l70.38,54.74A6,6,0,0,0,158,224V32A6,6,0,0,0,154.64,26.61ZM30,160V96a2,2,0,0,1,2-2H74v68H32A2,2,0,0,1,30,160Zm116,51.73L86,165.07V90.93l60-46.66Zm50.53-108.85a38,38,0,0,1,0,50.24,6,6,0,1,1-9-7.94,26,26,0,0,0,0-34.37,6,6,0,0,1,9-7.93ZM246,128a77.86,77.86,0,0,1-19.86,52,6,6,0,1,1-8.94-8,66,66,0,0,0,0-88,6,6,0,1,1,8.94-8A77.86,77.86,0,0,1,246,128Z';
+  const SPK_OFF = 'M52.44,36A6,6,0,0,0,43.56,44L78,81.94l-.08.06H32A14,14,0,0,0,18,96v64a14,14,0,0,0,14,14H77.94l70.38,54.74A6,6,0,0,0,158,224V169.92L203.56,220a6,6,0,0,0,8.88-8.08ZM30,160V96a2,2,0,0,1,2-2H74v68H32A2,2,0,0,1,30,160Zm116,51.73L86,165.07V90.93l.11-.08L146,156.72Zm41.5-66.53a26,26,0,0,0,0-34.37,6,6,0,1,1,9-7.93,38,38,0,0,1,0,50.24,6,6,0,0,1-9-7.94ZM107.41,66.68a6,6,0,0,1,1.06-8.42l39.85-31A6,6,0,0,1,158,32v74.83a6,6,0,0,1-12,0V44.27L115.83,67.73A6,6,0,0,1,107.41,66.68ZM246,128a77.86,77.86,0,0,1-19.86,52,6,6,0,1,1-8.94-8,66,66,0,0,0,0-88,6,6,0,1,1,8.94-8A77.86,77.86,0,0,1,246,128Z';
+  const $ = id => document.getElementById(id);
+  const disc = $('disc'), play = $('play'), path = $('playpath'), info = $('info'), ib = $('infobtn'), mute = $('mute');
+
+  // ---- Music ----
+  // queue: tracks to play in order. The first is what Tife is playing live, if anything, then the playlist shuffled.
+  let queue = [], qi = 0, liveId = null, fetchedAt = 0, ctrl = null;
+  let endedAt = -1, started = false, wantPlay = false, muted = false, needSeek = false, state = { isPaused: true, position: 0, duration: 0 };
+
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const cur = () => queue[qi];
+  const uri = t => t ? 'spotify:track:' + t.id : 'spotify:playlist:' + PLAYLIST;
+
+  function showTrack() {
+    const t = cur();
+    $('track').textContent = t ? t.title + ' | ' + t.artist : 'Tife\u2019s playlist';
+    $('live').hidden = !(t && t.live);
+    const skip = queue.length < 2;
+    $('prev').disabled = $('next').disabled = skip;
+  }
+  function icons() {
+    const on = !state.isPaused;
+    path.setAttribute('d', on ? PAUSE : PLAY);
+    play.setAttribute('aria-label', on ? 'Pause' : 'Play');
+    play.setAttribute('aria-pressed', String(on));
+    $('mutepath').setAttribute('d', muted ? SPK_OFF : SPK);
+    mute.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+    mute.setAttribute('aria-pressed', String(muted));
+  }
+  function spin(on) { disc.classList.toggle('playing', on); }
+
+  async function load() {
+    try {
+      const r = await fetch('/api/now-playing', { cache: 'no-store' });
+      const d = await r.json();
+      fetchedAt = Date.now();
+      const rest = shuffle((d.playlist || []).filter(t => !d.live || t.id !== d.live.id));
+      if (d.live) { liveId = d.live.id; queue = [{ ...d.live, live: true }, ...rest]; }
+      else queue = rest;
+    } catch (e) { queue = []; }           // no helper (e.g. preview): fall back to the whole playlist in the player
+    qi = 0; showTrack();
+    if (ctrl) ctrl.loadUri(uri(cur()));
+  }
+
+  // Every 30 seconds, check whether Tife has started a new song. If so, it plays next.
+  async function poll() {
+    try {
+      const d = await (await fetch('/api/now-playing', { cache: 'no-store' })).json();
+      if (d.live && d.live.id !== liveId) {
+        liveId = d.live.id; fetchedAt = Date.now();
+        const t = { ...d.live, live: true };
+        if (!started) { queue.splice(qi, 0, t); showTrack(); if (ctrl) ctrl.loadUri(uri(t)); }
+        else queue.splice(qi + 1, 0, t);
+      }
+    } catch (e) {}
+  }
+
+  function go(step) {
+    if (queue.length < 2) return;
+    qi = (qi + step + queue.length) % queue.length; endedAt = -1;
+    showTrack();
+    if (!ctrl) return;
+    ctrl.loadUri(uri(cur()));
+    if (started && !muted && wantPlay) setTimeout(() => ctrl.play(), 400);
+  }
+
+  window.onSpotifyIframeApiReady = API => {
+    API.createController($('embed'), { uri: uri(cur()), width: '100%', height: 80 }, c => {
+      ctrl = c;
+      c.addListener('playback_update', e => {
+        state = e.data; icons();
+        if (needSeek && state.duration > 31000 && !state.isPaused) {   // full song (visitor signed in): join where Tife is
+          needSeek = false;
+          const t = cur(); if (t && t.live) c.seek(Math.min((t.progress_ms + Date.now() - fetchedAt) / 1000, state.duration / 1000 - 5));
+        }
+        if (!state.isPaused && state.duration && state.position >= state.duration - 600 && endedAt !== qi) { endedAt = qi; go(1); } // song ended: next one
+        if (!state.isPaused) { started = true; spin(true); }
+      });
+    });
+  };
+
+  play.addEventListener('click', () => {
+    if (!ctrl) return;
+    if (state.isPaused) {
+      wantPlay = true; muted = false;
+      if (!started) needSeek = true;
+      ctrl.play(); spin(true);
+    } else { wantPlay = false; ctrl.pause(); spin(false); }
+    icons();
+  });
+  mute.addEventListener('click', () => {      // mute keeps the record spinning, just silences it
+    if (!ctrl) return;
+    muted = !muted;
+    if (muted) ctrl.pause(); else if (wantPlay) ctrl.resume();
+    icons();
+  });
+  $('prev').addEventListener('click', () => go(-1));
+  $('next').addEventListener('click', () => go(1));
+  ib.addEventListener('click', () => {
+    info.hidden = !info.hidden;
+    ib.setAttribute('aria-expanded', String(!info.hidden));
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !info.hidden) ib.click(); });
+
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: 'numeric', minute: '2-digit', hour12: true });
+  const tick = () => { $('clock').textContent = fmt.formatToParts(new Date()).filter(p => p.type === 'hour' || p.type === 'minute' || p.type === 'literal' && p.value === ':').map(p => p.value).join(''); };
+  tick(); setInterval(tick, 15000);
+
+  icons(); load(); setInterval(poll, 30000);
+
+  // ---- Intro: dot, pulse, flood the screen, close back into the record ----
+  const veil = $('veil'), sizer = $('sizer'), shadow = $('shadow');
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let intro = true;
+  function size() {
+    const d = sizer.getBoundingClientRect().width;
+    disc.style.setProperty('--d', d + 'px');
+    return d;
+  }
+  function frame(R, h, o) {
+    disc.style.setProperty('--R', R + 'px');
+    disc.style.setProperty('--h', h + 'px');
+    disc.style.setProperty('--o', o);
+  }
+  function finish() {
+    intro = false;
+    const d = size();
+    frame(d / 2, d * .035, 1);
+    veil.style.opacity = 0;
+    document.querySelectorAll('.ui').forEach(e => e.classList.remove('hide'));
+    setTimeout(() => spin(true), 500);
+  }
+  addEventListener('resize', () => { const d = size(); if (!intro) frame(d / 2, d * .035, 1); });
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); }
+  else {
+    const d = size(), full = Math.hypot(innerWidth, innerHeight) / 2 + 20, hole = d * .035, dot = Math.max(6, d * .02);
+    // [start ms, end ms, from {R,h,o}, to {R,h,o}]
+    const steps = [
+      [0,    350,  {R: 0,   h: 0, o: 0}, {R: dot,     h: 0, o: 0}],          // dot appears
+      [350,  800,  {R: dot, h: 0, o: 0}, {R: dot * .45, h: 0, o: 0}],          // breathes in
+      [800,  1300, {R: dot * .45, h: 0, o: 0}, {R: dot * 1.8, h: 0, o: 0}],    // and out
+      [1500, 2150, {R: dot * 1.8, h: 0, o: 0}, {R: full, h: hole * 3.2, o: 1}],// floods the screen, text + hole appear
+      [2350, 3150, {R: full, h: hole * 3.2, o: 1}, {R: d / 2, h: hole, o: 1}]  // closes back into the record
+    ];
+    const at = new URLSearchParams(location.search).get('at'); // ?at=ms freezes the intro at that moment (for checking)
+    const t0 = performance.now();
+    (function loop(now) {
+      const t = at !== null ? +at : now - t0;
+      let cur = steps[0][2];
+      for (const [a, b, f, to] of steps) {
+        if (t >= b) cur = to;
+        else if (t > a) { const k = ease((t - a) / (b - a)); cur = {R: lerp(f.R, to.R, k), h: lerp(f.h, to.h, k), o: lerp(f.o, to.o, k)}; break; }
+        else break;
+      }
+      frame(cur.R, cur.h, cur.o);
+      veil.style.opacity = t >= 2150 ? 0 : 1;   // once the blue covers the screen, swap white for the landscape underneath
+      if (at !== null && t < 3150) return;
+      if (t < 3150) requestAnimationFrame(loop); else finish();
+    })(t0);
+  }
+}
+</script>
 </body>
 </html>
